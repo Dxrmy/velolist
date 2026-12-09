@@ -45,7 +45,7 @@ public class Main {
     @DataDirectory
     private Path dataDirectory;
     private YamlConfigurationLoader loader;
-    private boolean whitelistEnabled = true;
+    private volatile boolean whitelistEnabled = true;
     private final Set<String> whitelistedUuids = ConcurrentHashMap.newKeySet();
     private Component kickMessage = Component.text("§cYou are not whitelisted on this server.");
 

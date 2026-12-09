@@ -14,6 +14,8 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -220,10 +222,12 @@ public class VlistCommand implements SimpleCommand {
                 int startIndex = (finalPage - 1) * playersPerPage;
                 int endIndex = Math.min(startIndex + playersPerPage, uuids.size());
                 List<String> pageUuids = uuids.subList(startIndex, endIndex);
-                List<Component> playerNames = new ArrayList<>();
-                for (String uuid : pageUuids) {
-                    playerNames.add(getNameFromUUID(uuid));
-                }
+                List<CompletableFuture<Component>> futures = pageUuids.stream()
+                        .map(uuid -> CompletableFuture.supplyAsync(() -> getNameFromUUID(uuid)))
+                        .collect(Collectors.toList());
+                List<Component> playerNames = futures.stream()
+                        .map(CompletableFuture::join)
+                        .collect(Collectors.toList());
                 source.sendMessage(Component.text("§8----- [ §d§lWhitelisted players §7(Page " + finalPage + "/" + totalPages + ") §8] -----"));
                 source.sendMessage(Component.text(""));
                 for (Component player : playerNames) {
@@ -377,9 +381,11 @@ public class VlistCommand implements SimpleCommand {
     }
 
     private static JsonObject fetchPlayerData(String query) {
+        HttpURLConnection conn = null;
         try {
-            URL url = new URL("https://playerdb.co/api/player/minecraft/" + query);
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            String encoded = URLEncoder.encode(query, StandardCharsets.UTF_8);
+            URL url = new URL("https://playerdb.co/api/player/minecraft/" + encoded);
+            conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
             conn.setConnectTimeout(HTTP_TIMEOUT_MS);
             conn.setReadTimeout(HTTP_TIMEOUT_MS);
@@ -390,7 +396,7 @@ public class VlistCommand implements SimpleCommand {
                 return null;
             }
 
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()))) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
                 JsonObject jsonObject = JsonParser.parseReader(reader).getAsJsonObject();
                 if (jsonObject != null && jsonObject.has("data")) {
                     JsonObject data = jsonObject.getAsJsonObject("data");
@@ -399,7 +405,12 @@ public class VlistCommand implements SimpleCommand {
                     }
                 }
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        } finally {
+            if (conn != null) {
+                conn.disconnect();
+            }
+        }
         return null;
     }
 
