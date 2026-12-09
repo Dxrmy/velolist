@@ -1,6 +1,6 @@
 <div align="center">
 
-# Velolist
+<img width="100%" src="docs/banner.png" alt="Velolist Banner">
 
 <p><b>Velolist</b> is a high-performance, security-hardened whitelist plugin for Velocity proxies with first-class Bedrock (Floodgate) support, fully managed in-game.</p>
 
