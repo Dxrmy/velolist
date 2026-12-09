@@ -1,20 +1,41 @@
+<div align="center">
+
 # Velolist
 
-A simple, fast, and secure whitelist plugin for Velocity proxies with Bedrock (Floodgate) support.
+<p><b>Velolist</b> is a high-performance, security-hardened whitelist plugin for Velocity proxies with first-class Bedrock (Floodgate) support, fully managed in-game.</p>
 
-Forked from [PandaDEV's Vitelist](https://github.com/0PandaDEV/Vitelist) to add in-game command management and improve reliability.
+<p>
+  <img src="https://img.shields.io/badge/Velocity-3.3+-2196F3?style=for-the-badge" alt="Velocity 3.3+" />
+  <img src="https://img.shields.io/badge/Java-21+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21+" />
+  <img src="https://img.shields.io/badge/Floodgate-Optional-9C27B0?style=for-the-badge" alt="Floodgate Optional" />
+  <img src="https://img.shields.io/badge/License-MIT-4CAF50?style=for-the-badge" alt="MIT License" />
+</p>
 
-## Features
+</div>
 
-- In-game command management (`/vlist add`, `/vlist remove`, `/vlist check`, etc.)
-- Bedrock / Floodgate support using `.Name` prefixes to prevent Java username collisions
-- In-memory whitelist cache for instant authentication with zero disk I/O on joins
-- Platform badges (`[Java]` / `[Bedrock]`) in list and check views
-- Bypass permission (`velolist.bypass`) for staff and admins
-- Configurable kick message supporting MiniMessage and legacy color codes
-- Context-aware tab completion for subcommands and player names
+---
 
-## Commands & Permissions
+<div align="center">
+  <h2>What It Does</h2>
+  <p>
+    <b>In-Game Management</b>: add, remove, and check players directly from the proxy console or in-game with <code>/vlist</code> &mdash; no file editing required.<br>
+    <b>Bedrock / Floodgate Support</b>: distinguishes Bedrock players with a <code>.Name</code> prefix so Java and Bedrock usernames never collide.<br>
+    <b>In-Memory Cache</b>: verifies joins against an in-memory UUID set for instant authentication with zero disk I/O on the login path.<br>
+    <b>Platform Badges</b>: shows <code>[Java]</code> / <code>[Bedrock]</code> markers in <code>list</code> and <code>check</code> views.<br>
+    <b>Bypass Permission</b>: grants staff and admins <code>velolist.bypass</code> to skip the whitelist.<br>
+    <b>Configurable Kick Message</b>: supports both MiniMessage and legacy color codes.<br>
+    <b>Smart Tab Completion</b>: context-aware suggestions for subcommands and player names.
+  </p>
+  <p>
+    <i>Forked from <a href="https://github.com/0PandaDEV/Vitelist">PandaDEV's Vitelist</a> to add in-game command management and improve reliability.</i>
+  </p>
+</div>
+
+---
+
+<div align="center">
+  <h2>Commands &amp; Permissions</h2>
+</div>
 
 | Command | Permission | Description |
 |---|---|---|
@@ -60,7 +81,11 @@ permissions:
     default: false
 ```
 
-## Configuration
+---
+
+<div align="center">
+  <h2>Configuration</h2>
+</div>
 
 `plugins/velolist/config.yml`:
 
@@ -70,19 +95,25 @@ kick-message: "&cYou are not whitelisted on this server."
 whitelisted-uuids: []
 ```
 
-## Requirements
+---
 
-- **Proxy:** Velocity 3.3.0+
-- **Java:** Java 21+
-- **Optional:** [Floodgate](https://geysermc.org/download#floodgate) (only needed for Bedrock player names)
+<div align="center">
+  <h2>Quick Install</h2>
+  <p>
+    Requires <b>Velocity 3.3.0+</b> and <b>Java 21+</b>.<br>
+    <i>(Optional: <a href="https://geysermc.org/download#floodgate">Floodgate</a> &mdash; only needed for Bedrock player names.)</i><br><br>
+    Download <code>velolist-2.2.0.jar</code> from <a href="https://github.com/Dxrmy/velolist/releases">Releases</a>, drop it into your Velocity <code>plugins/</code> folder, and restart the proxy.
+  </p>
+</div>
 
-## Installation
+---
 
-1. Download `velolist-2.2.0.jar` from [Releases](https://github.com/Dxrmy/velolist/releases).
-2. Drop it into your Velocity `plugins/` folder.
-3. Start or restart your proxy.
+<details>
+<summary><strong>Technical Details &amp; Building from Source</strong></summary>
 
-## Building from Source
+- Built against <code>velocity-api 3.4.0-SNAPSHOT</code> and Configurate YAML; shaded with the Maven Shade plugin into a single jar.
+- The whitelist is a <code>ConcurrentHashMap</code>-backed UUID set loaded from <code>config.yml</code>; joins are checked in <code>LoginEvent</code> before the player reaches a backend server.
+- Build with <b>JDK 21</b>:
 
 ```bash
 git clone https://github.com/Dxrmy/velolist.git
@@ -90,7 +121,11 @@ cd velolist
 mvn clean package
 ```
 
-The compiled jar will be located in `target/velolist-2.2.0.jar`.
+The compiled jar is written to `target/velolist-2.2.0.jar`.
+
+</details>
+
+---
 
 ## License
 
